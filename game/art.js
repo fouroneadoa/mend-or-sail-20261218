@@ -121,7 +121,7 @@ function paintLighthouse(ctx, x, baseY) {
 }
 
 // The hero: a huge cream sail with three stitched seams and the red tear on it.
-export function paintBoat(ctx, cx, deckY, scale, tear, t = 0) {
+export function paintBoat(ctx, cx, deckY, scale, tear, t = 0, showName = true) {
   const bob = Math.sin(t / 900) * 3;
   ctx.save(); ctx.translate(cx, deckY + bob); ctx.scale(scale, scale);
   // long shadow to lower-right (one light)
@@ -164,7 +164,7 @@ export function paintBoat(ctx, cx, deckY, scale, tear, t = 0) {
   ctx.restore();
   sailPath(); ctx.strokeStyle = 'rgba(95,60,32,0.55)'; ctx.lineWidth = 3; ctx.stroke();
   // seam labels on the cloth
-  text(ctx, 'FORE', 16, -262, 17, 'rgba(46,74,122,0.8)', 'center', 800);
+  text(ctx, 'FORE', 42, -262, 17, 'rgba(46,74,122,0.8)', 'center', 800);
   text(ctx, 'MAIN', 104, -262, 17, 'rgba(46,74,122,0.8)', 'center', 800);
   text(ctx, 'MIZZEN', 300, -252, 17, 'rgba(46,74,122,0.8)', 'center', 800);
   // THE TEAR: jagged red rip with its number badge, on the targeted seam
@@ -204,13 +204,13 @@ export function paintBoat(ctx, cx, deckY, scale, tear, t = 0) {
   hatch(ctx, 170, 0, 230, 70, 'rgba(40,20,5,0.20)');
   ctx.restore();
   ctx.fillStyle = PAL.coral; ctx.fillRect(-252, -2, 640, 10);
-  text(ctx, 'SS PATCHWORK', 30, 38, 19, '#fff3d6', 'center', 900);
+  if (showName) text(ctx, 'SS PATCHWORK', 30, 38, 19, '#fff3d6', 'center', 900);
   // rigging ropes
   ctx.strokeStyle = 'rgba(95,60,32,0.8)'; ctx.lineWidth = 2.6;
   ctx.beginPath(); ctx.moveTo(-60, -292); ctx.lineTo(-246, 2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(-60, -292); ctx.lineTo(368, -18); ctx.stroke();
   paintNia(ctx, 128, 2, tear);
-  paintTomas(ctx, -192, 2);
+  paintTomas(ctx, -168, 2);
   ctx.restore();
 }
 

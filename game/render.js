@@ -182,7 +182,7 @@ function decisionPanelDraw(ctx, s, panel, y) {
 export function renderPlay(ctx, s, t = 0) {
   hits.length = 0;
   paintHarbor(ctx, W, H, 392);
-  paintBoat(ctx, 312, 492, 1.32, s.tear, t);
+  paintBoat(ctx, 312, 492, 1.32, s.tear, t, false); // hull name hidden: decision panel covers it
   paintForeground(ctx, W, H);
   hud(ctx, s);
   const panel = headline(ctx, s);
@@ -282,7 +282,10 @@ export function renderTitle(ctx, s, t = 0) {
     ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill();
     ctx.strokeStyle = '#7a4f2a'; ctx.lineWidth = 2.4; ctx.stroke();
     text(ctx, i < 8 ? 'OK' : String(hbr.n), x, y, i < 8 ? 13 : 16, i < 8 ? '#fff8e7' : PAL.ink, 'center', 900);
-    fitText(ctx, hbr.name.length > 12 ? hbr.name.split(' ')[0] : hbr.name, x, y + 30, 80, 12, '#5a4a33', 'center', 700);
+    const label = hbr.name.length > 12 ? hbr.name.split(' ')[0] : hbr.name;
+    // last column sits at the panel edge: nudge its label in and set it smaller
+    if (col === 8 && row === 0) text(ctx, label, x - 10, y + 30, 11, '#5a4a33', 'center', 700);
+    else fitText(ctx, label, x, y + 30, 80, 12, '#5a4a33', 'center', 700);
   });
   text(ctx, '432 CARDS = 48 KINDS x 9 WEATHERS', 522, 252, 22, PAL.indigo, 'left', 900);
   text(ctx, '36 gusts · 24 tools', 1232, 252, 15, '#6a5a3c', 'right', 800);
